@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curious Questions for You!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #a855f7, #ec4899, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .qa-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: left;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .question {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .styled-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 12px;
+            padding: 16px;
+            font-family: 'Outfit', sans-serif;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+            outline: none;
+            font-size: 1.1rem;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .styled-textarea:focus {
+            border-color: #ec4899;
+        }
+        
+        .styled-textarea:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-next {
+            background: white;
+            color: #1e1b4b;
+            margin-top: 15px;
+        }
+
+        .btn-next:hover {
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+        }
+        
+        .answer-text {
+            color: #cbd5e1;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 16px;
+            border-radius: 10px;
+            border-left: 4px solid #ec4899;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <!-- Content injected here via JS -->
+</div>
+
+<script>
+    const questions = [
+        {q: "1. If a tomato is a fruit, does that make ketchup a smoothie? 🍅", a: "Technically yes, but I wouldn't recommend bringing it to the gym in your shaker bottle."},
+        {q: "2. Why do round pizzas come in square boxes? 🍕", a: "Because folding round boxes is a nightmare, and eating a square pizza just feels wrong (unless it's Detroit style!)."},
+        {q: "3. Why do we park in driveways and drive on parkways? 🚗", a: "Because whoever named things in the English language was clearly sleep-deprived."},
+        {q: "4. If Cinderella's shoe fit perfectly, why did it fall off? 👠", a: "Because fairy godmothers are excellent at magic fashion, but terrible at practical footwear design."},
+        {q: "5. Are oranges named oranges because oranges are orange, or is orange named orange because oranges are orange? 🍊", a: "The color was actually named after the fruit! Before that, people just called the color 'yellow-red'. Mind blown, right?"}
+    ];
+
+    let currentIndex = 0;
+
+    function renderQuestion() {
+        const app = document.getElementById('app');
+        
+        if (currentIndex >= questions.length) {
+            app.innerHTML = `
+                <div class="header" style="margin-bottom: 0; animation: fadeIn 0.8s ease-out;">
+                    <h1 style="font-size: 4.5rem; margin-bottom: 20px;">You survived! 🎉</h1>
+                    <p style="font-size: 1.5rem; color: #cbd5e1;">Thanks for humoring me and answering these highly scientific questions.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        const current = questions[currentIndex];
+        
+        app.innerHTML = `
+            <div class="header">
+                <h1>Question ${currentIndex + 1} of ${questions.length}</h1>
+            </div>
+            <div class="qa-card" id="card">
+                <div class="question">${current.q}</div>
+                <div style="margin-top: 24px;">
+                    <textarea id="userAnswer" class="styled-textarea" placeholder="Type your brilliant biological or totally random answer here..." rows="4"></textarea>
+                </div>
+                <div style="text-align: right;">
+                    <button onclick="submitAnswer()" class="btn" style="margin-top: 20px;" id="submitBtn">Submit Answer</button>
+                </div>
+                
+                <div id="revealArea" style="display: none; margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; animation: fadeIn 0.5s;">
+                    <div style="color: #ec4899; font-weight: bold; margin-bottom: 12px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">My take:</div>
+                    <div class="answer-text">${current.a}</div>
+                    <div style="text-align: right; margin-top: 10px;">
+                        <button onclick="nextQuestion()" class="btn btn-next">Next Question ➡️</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Focus the text area when the question loads
+        document.getElementById('userAnswer').focus();
+    }
+
+    function submitAnswer() {
+        const ans = document.getElementById('userAnswer').value;
+        if (!ans.trim()) {
+            alert("Come on, don't leave me hanging! Type an answer.");
+            return;
+        }
+        document.getElementById('revealArea').style.display = "block";
+        document.getElementById('userAnswer').disabled = true;
+        document.getElementById('submitBtn').style.display = "none";
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        renderQuestion();
+    }
+
+    // Initialize the app
+    window.onload = () => renderQuestion();
+</script>
+
+</body>
+</html>
